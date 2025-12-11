@@ -92,24 +92,25 @@ PrixAchat
 # 🗄️ 5. Modèle relationnel
 
 PRODUIT(
-CodeProd PRIMARY KEY,
-DesigProd,
-PrixUnit
+  CodeProd PRIMARY KEY,
+  DesigProd,
+  PrixUnit
 )
 
 FOURNISSEUR(
-NumF PRIMARY KEY,
-NomF,
-AdresseF
+  NumF PRIMARY KEY,
+  NomF,
+  AdresseF
 )
 
 FOURNIR(
-NumF,
-CodeProd,
-PrixAchat,
-PRIMARY KEY (NumF, CodeProd),
-FOREIGN KEY (NumF) REFERENCES FOURNISSEUR(NumF),
-FOREIGN KEY (CodeProd) REFERENCES PRODUIT(CodeProd)
+  CodeProd,
+  NumF,
+  PrixAchat,
+  PRIMARY KEY (CodeProd, NumF),
+  FOREIGN KEY (CodeProd) REFERENCES PRODUIT(CodeProd),
+  FOREIGN KEY (NumF) REFERENCES FOURNISSEUR(NumF)
 )
+
 
 
